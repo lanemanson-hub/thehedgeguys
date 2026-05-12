@@ -1,0 +1,140 @@
+:root {
+  --green: #104d2a;
+  --deep: #07351d;
+  --cream: #f6f1e8;
+  --text: #142018;
+  --muted: #5d685f;
+  --line: #d9ddd4;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  line-height: 1.5;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px clamp(18px, 4vw, 56px);
+  background: rgba(246, 241, 232, 0.95);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+.brand img { width: 78px; border-radius: 50%; }
+nav { display: flex; gap: 22px; align-items: center; font-weight: 700; }
+nav a { text-decoration: none; }
+.nav-cta { background: var(--green); color: white; padding: 10px 16px; border-radius: 999px; }
+
+.hero {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  min-height: 72vh;
+  align-items: center;
+  gap: clamp(28px, 5vw, 70px);
+  padding: clamp(38px, 6vw, 86px) clamp(18px, 4vw, 56px);
+}
+.hero-copy { max-width: 680px; }
+.eyebrow {
+  margin: 0 0 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--green);
+}
+h1, h2, h3 { line-height: 1.05; margin: 0; }
+h1 { font-size: clamp(3rem, 8vw, 6.7rem); letter-spacing: -0.06em; }
+h2 { font-size: clamp(2rem, 4vw, 4rem); letter-spacing: -0.04em; }
+h3 { font-size: 1.35rem; }
+.lead { font-size: clamp(1.1rem, 2vw, 1.35rem); color: var(--muted); max-width: 620px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 20px;
+  border-radius: 999px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.primary { background: var(--green); color: var(--white); }
+.secondary { border: 2px solid var(--green); color: var(--green); }
+.hero-card {
+  background: white;
+  padding: 12px;
+  border-radius: 28px;
+  box-shadow: 0 25px 70px rgba(7, 53, 29, 0.16);
+  transform: rotate(1deg);
+}
+.hero-card img { border-radius: 20px; aspect-ratio: 1 / 1; object-fit: cover; }
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--deep);
+  color: white;
+  font-weight: 800;
+  text-align: center;
+}
+.strip span { padding: 18px 10px; border-right: 1px solid rgba(255,255,255,0.2); }
+
+.section { padding: clamp(48px, 7vw, 96px) clamp(18px, 4vw, 56px); }
+.section-heading { max-width: 780px; margin-bottom: 32px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 28px;
+  min-height: 210px;
+}
+.card p, .split p, .quote-box p, footer p { color: var(--muted); }
+
+.work-section { background: white; }
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.gallery img { width: 100%; height: 340px; object-fit: cover; border-radius: 22px; }
+.gallery img:first-child { grid-column: span 2; }
+
+.split { display: grid; grid-template-columns: 1fr 0.75fr; gap: 28px; align-items: stretch; }
+.quote-box {
+  background: var(--green);
+  color: white;
+  border-radius: 28px;
+  padding: 32px;
+}
+.quote-box p { color: rgba(255,255,255,0.78); }
+.quote-box .primary { background: white; color: var(--green); margin-top: 10px; }
+
+footer {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 32px clamp(18px, 4vw, 56px);
+  background: var(--deep);
+  color: white;
+}
+footer img { width: 70px; border-radius: 50%; }
+footer p { margin: 4px 0 0; color: rgba(255,255,255,0.7); }
+footer a { color: white; text-decoration: none; }
+
+@media (max-width: 850px) {
+  .site-header { align-items: flex-start; }
+  nav { gap: 10px; flex-wrap: wrap; justify-content: flex-end; font-size: 0.88rem; }
+  .hero, .split { grid-template-columns: 1fr; }
+  .strip, .cards { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: 1fr; }
+  .gallery img, .gallery img:first-child { grid-column: auto; height: 290px; }
+}
